@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabella Kübler – Systemische Therapie in Berlin</title>
+<meta name="description" content="Systemische Einzel-, Paar- und Familientherapie in Berlin. Ein Raum, in dem Ihre Geschichte weitergehen darf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ISABELLA KÜBLER — ENTWURF 2 „Terrain"
+   Editorial · asymmetrisch · erdig · ruhig
+   ============================================================ */
+:root{
+  --paper:      #F2ECDF;
+  --paper-deep: #E8DFCC;
+  --paper-dark: #DDD1B8;
+  --ink:        #2A211A;
+  --ink-soft:   #55483C;
+  --clay:       #9C4A26;   /* Terracotta, kontrastgeprüft auf paper */
+  --clay-deep:  #7E3B1E;
+  --moss:       #5C6B45;
+  --moss-deep:  #475434;
+  --line:       rgba(42,33,26,.18);
+  --radius-arch: 999px 999px 0 0;
+
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:'Instrument Sans', system-ui, sans-serif;
+
+  --step: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--step);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+::selection{ background:var(--clay); color:var(--paper); }
+
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; }
+
+/* ---------- Skip-Link & Fokus ---------- */
+.skip-link{
+  position:absolute; left:1rem; top:-4rem;
+  background:var(--ink); color:var(--paper);
+  padding:.75rem 1.25rem; border-radius:.5rem;
+  z-index:200; transition:top .2s;
+  text-decoration:none; font-weight:600;
+}
+.skip-link:focus{ top:1rem; }
+
+:focus-visible{
+  outline:3px solid var(--clay);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* ---------- Typografie ---------- */
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:400;
+  line-height:1.04;
+  letter-spacing:-0.015em;
+  text-wrap:balance;
+}
+.display-xl{ font-size:clamp(3rem, 1.2rem + 9.5vw, 8.5rem); }
+.display-l { font-size:clamp(2.2rem, 1rem + 5vw, 4.8rem); }
+.display-m { font-size:clamp(1.6rem, 1.1rem + 2.4vw, 2.9rem); }
+
+em.accent{
+  font-style:italic;
+  font-weight:300;
+  color:var(--clay);
+}
+
+.eyebrow{
+  font-family:var(--font-body);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--clay);
+  display:flex; align-items:center; gap:.9rem;
+}
+.eyebrow::before{
+  content:""; width:2.6rem; height:1px;
+  background:var(--clay); flex:none;
+}
+
+.lede{
+  font-size:clamp(1.1rem, 1rem + .6vw, 1.4rem);
+  line-height:1.6;
+  color:var(--ink-soft);
+  max-width:34em;
+}
+p + p{ margin-top:1.1em; }
+
+/* ---------- Layoutraster ---------- */
+.shell{
+  width:min(1240px, 100% - clamp(2.5rem, 8vw, 8rem));
+  margin-inline:auto;
+}
+section{ position:relative; }
+
+/* ---------- Header ---------- */
+.site-head{
+  position:fixed; inset:0 0 auto 0;
+  z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.1rem clamp(1.25rem, 4vw, 4rem);
+  transition:background .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease);
+}
+.site-head.scrolled{
+  background:rgba(242,236,223,.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 var(--line);
+  padding-block:.7rem;
+}
+.wordmark{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  text-decoration:none;
+  letter-spacing:.01em;
+}
+.wordmark span{ font-style:italic; color:var(--clay); }
+
+.head-nav{ display:flex; align-items:center; gap:clamp(1rem,3vw,2.2rem); }
+.head-nav a{
+  text-decoration:none; font-size:.92rem; font-weight:500;
+  position:relative;
+}
+.head-nav a:not(.btn)::after{
+  content:""; position:absolute; left:0; bottom:-4px;
+  width:100%; height:1px; background:var(--ink);
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .35s var(--ease);
+}
+.head-nav a:not(.btn):hover::after,
+.head-nav a:not(.btn):focus-visible::after{
+  transform:scaleX(1); transform-origin:left;
+}
+@media (max-width:720px){
+  .head-nav a.hide-mobile{ display:none; }
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  background:var(--ink); color:var(--paper);
+  text-decoration:none; font-weight:600; font-size:.95rem;
+  padding:.85rem 1.6rem; border-radius:999px;
+  border:1px solid var(--ink);
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  will-change:transform;
+}
+.btn:hover,.btn:focus-visible{ background:var(--clay); border-color:var(--clay); }
+.btn.ghost{
+  background:transparent; color:var(--ink);
+}
+.btn.ghost:hover,.btn.ghost:focus-visible{
+  background:var(--ink); color:var(--paper);
+}
+.btn .arrow{ transition:transform .3s var(--ease); }
+.btn:hover .arrow{ transform:translateX(4px); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100svh;
+  display:grid;
+  align-content:end;
+  padding-top:7rem;
+  padding-bottom:clamp(2rem,5vh,4rem);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2.5rem;
+}
+.hero .kicker{
+  display:flex; gap:1rem; align-items:baseline;
+  font-size:.85rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-soft); font-weight:500;
+}
+.hero h1{
+  margin-top:1.2rem;
+}
+.hero h1 .line{
+  display:block;
+  overflow:hidden;
+}
+.hero h1 .line > span{
+  display:block;
+  transform:translateY(110%);
+  animation:riseUp 1s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(2) > span{ animation-delay:.12s; }
+.hero h1 .line:nth-child(3) > span{ animation-delay:.24s; }
+.hero h1 .indent{ padding-left:clamp(2rem, 12vw, 11rem); }
+@keyframes riseUp{ to{ transform:translateY(0); } }
+
+.hero-foot{
+  display:flex; flex-wrap:wrap; gap:2rem 3rem;
+  align-items:flex-end; justify-content:space-between;
+  margin-top:clamp(1.5rem, 4vh, 3rem);
+}
+.hero-foot .lede{ max-width:26em; }
+.hero-ctas{ display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* rotierendes Badge */
+.badge-rotor{
+  position:absolute;
+  right:clamp(1rem, 6vw, 6rem);
+  top:clamp(6.5rem, 14vh, 9rem);
+  width:clamp(110px, 14vw, 168px);
+  aspect-ratio:1;
+  pointer-events:none;
+}
+.badge-rotor svg{ width:100%; height:100%; animation:spin 26s linear infinite; }
+.badge-rotor text{
+  font-family:var(--font-body);
+  font-size:9.2px; letter-spacing:.34em; text-transform:uppercase;
+  fill:var(--ink-soft);
+}
+.badge-rotor .dot{ fill:var(--clay); }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@media (max-width:820px){ .badge-rotor{ display:none; } }
+
+/* organische Hintergrundformen */
+.blob{
+  position:absolute; z-index:-1; pointer-events:none;
+  filter:blur(60px); opacity:.5;
+}
+.blob.clay { background:radial-gradient(circle, #D9906B 0%, transparent 70%); }
+.blob.moss { background:radial-gradient(circle, #9BA97F 0%, transparent 70%); }
+.blob.sand { background:radial-gradient(circle, #E4CFA5 0%, transparent 70%); }
+.hero .blob:nth-of-type(1){ width:44vw; height:44vw; top:-10%; right:-12%; }
+.hero .blob:nth-of-type(2){ width:34vw; height:34vw; bottom:-14%; left:-10%; }
+
+/* ---------- Marquee ---------- */
+.marquee{
+  border-block:1px solid var(--line);
+  overflow:hidden;
+  padding-block:1.1rem;
+  background:var(--paper-deep);
+}
+.marquee-track{
+  display:flex; gap:3.5rem; width:max-content;
+  animation:slide 36s linear infinite;
+  font-family:var(--font-display);
+  font-size:clamp(1.05rem, .9rem + .9vw, 1.5rem);
+  font-style:italic; color:var(--ink-soft);
+  white-space:nowrap;
+}
+.marquee-track span::after{
+  content:"·"; margin-left:3.5rem; color:var(--clay);
+  font-style:normal;
+}
+@keyframes slide{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{ animation:none; flex-wrap:wrap; white-space:normal; width:auto; }
+  .badge-rotor svg{ animation:none; }
+  .hero h1 .line > span{ animation:none; transform:none; }
+}
+
+/* ============================================================
+   SEKTIONS-GERÜST (editoriale Nummern + Sticky-Label)
+   ============================================================ */
+.chapter{
+  padding-block:clamp(5rem, 12vh, 9rem);
+}
+.chapter-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:2.5rem;
+}
+@media (min-width:900px){
+  .chapter-grid{
+    grid-template-columns:minmax(180px,.85fr) minmax(0,2fr);
+    gap:clamp(2rem,6vw,6rem);
+  }
+  .chapter-side{
+    position:sticky; top:7rem; align-self:start;
+  }
+}
+.chapter-num{
+  font-family:var(--font-display);
+  font-size:clamp(3.5rem, 3rem + 4vw, 7rem);
+  font-weight:300;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px var(--clay);
+  margin-top:.8rem;
+}
+
+/* ============================================================
+   ÜBER MICH
+   ============================================================ */
+.about-grid{
+  display:grid; gap:3rem;
+  grid-template-columns:1fr;
+  align-items:start;
+}
+@media (min-width:900px){
+  .about-grid{ grid-template-columns:.9fr 1.1fr; }
+  .about-text{ padding-top:3.5rem; } /* bewusst versetzt */
+}
+.portrait-frame{
+  position:relative;
+  width:min(420px, 100%);
+  margin-inline:auto;
+}
+.portrait-frame .arch{
+  aspect-ratio:3/4;
+  border-radius:var(--radius-arch);
+  background:linear-gradient(160deg, var(--paper-dark), #CBB795);
+  display:grid; place-items:center;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.portrait-frame .arch span{
+  font-size:.85rem; color:var(--ink-soft);
+  padding:1rem; text-align:center; max-width:22ch;
+}
+.portrait-frame::after{
+  content:"";
+  position:absolute; inset:1.1rem -1.1rem -1.1rem 1.1rem;
+  border:1px solid var(--clay);
+  border-radius:var(--radius-arch);
+  z-index:-1;
+}
+.pull-quote{
+  font-family:var(--font-display);
+  font-style:italic; font-weight:300;
+  font-size:clamp(1.4rem, 1.1rem + 1.6vw, 2.1rem);
+  line-height:1.35;
+  border-left:2px solid var(--clay);
+  padding-left:1.4rem;
+  margin-block:2.2rem;
+  color:var(--ink);
+  max-width:26em;
+}
+.fact-row{
+  display:flex; flex-wrap:wrap; gap:.6rem;
+  margin-top:2rem;
+}
+.chip{
+  font-size:.82rem; font-weight:500;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.45rem 1rem;
+  background:var(--paper-deep);
+}
+
+/* ============================================================
+   ANSATZ
+   ============================================================ */
+.chapter.ansatz{ background:var(--ink); color:var(--paper); }
+.chapter.ansatz .eyebrow{ color:#D98F63; }
+.chapter.ansatz .eyebrow::before{ background:#D98F63; }
+.chapter.ansatz .chapter-num{ -webkit-text-stroke-color:#D98F63; }
+.chapter.ansatz .lede{ color:#CBBFAF; }
+.chapter.ansatz em.accent{ color:#D98F63; }
+
+.principles{
+  display:grid; gap:0;
+  margin-top:3rem;
+  border-top:1px solid rgba(242,236,223,.2);
+  list-style:none;
+}
+.principles li{
+  display:grid; gap:.6rem 2.5rem;
+  grid-template-columns:auto 1fr;
+  align-items:baseline;
+  padding-block:2rem;
+  border-bottom:1px solid rgba(242,236,223,.2);
+}
+.principles .p-num{
+  font-family:var(--font-display); font-style:italic;
+  color:#D98F63; font-size:1.1rem;
+}
+.principles h3{ font-size:clamp(1.3rem, 1.1rem + 1vw, 1.8rem); }
+.principles p{
+  grid-column:2; color:#CBBFAF; max-width:52ch;
+  font-size:.98rem;
+}
+
+/* ============================================================
+   ANGEBOT (Accordion)
+   ============================================================ */
+.offers{ margin-top:1rem; border-top:1px solid var(--line); }
+.offers details{ border-bottom:1px solid var(--line); }
+.offers summary{
+  list-style:none; cursor:pointer;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:1.5rem; align-items:baseline;
+  padding-block:1.6rem;
+  transition:padding .35s var(--ease);
+}
+.offers summary::-webkit-details-marker{ display:none; }
+.offers summary:hover{ padding-left:.6rem; }
+.offers .o-index{
+  font-size:.8rem; font-weight:600; color:var(--clay);
+  letter-spacing:.1em;
+}
+.offers .o-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.5rem, 1.1rem + 2.4vw, 2.8rem);
+  font-weight:400; line-height:1.1;
+  transition:color .3s var(--ease), font-style .3s;
+}
+.offers summary:hover .o-title,
+.offers details[open] .o-title{ color:var(--clay); font-style:italic; }
+.offers .o-toggle{
+  font-family:var(--font-display); font-size:1.6rem; font-weight:300;
+  line-height:1; color:var(--ink-soft);
+  transition:transform .35s var(--ease);
+}
+.offers details[open] .o-toggle{ transform:rotate(45deg); }
+.offers .o-body{
+  padding:0 0 2rem;
+  max-width:56ch;
+  color:var(--ink-soft);
+}
+.offers .o-meta{
+  display:flex; gap:1.5rem; flex-wrap:wrap;
+  margin-top:1rem; font-size:.85rem; font-weight:500; color:var(--ink);
+}
+.offers .o-meta span::before{ content:"— "; color:var(--clay); }
+
+/* ============================================================
+   ABLAUF
+   ============================================================ */
+.steps{
+  counter-reset:step;
+  display:grid; gap:0;
+  margin-top:1rem;
+  list-style:none;
+}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:1.8rem 0 1.8rem 4.4rem;
+  border-bottom:1px dashed var(--line);
+}
+.steps li::before{
+  content:counter(step, decimal-leading-zero);
+  position:absolute; left:0; top:1.85rem;
+  font-family:var(--font-display); font-style:italic;
+  font-size:1.5rem; color:var(--clay);
+}
+.steps li::after{
+  content:""; position:absolute; left:3.1rem; top:2.4rem; bottom:-0.5rem;
+  width:1px; background:var(--line);
+}
+.steps li:last-child::after{ display:none; }
+.steps h3{ font-size:1.25rem; margin-bottom:.35rem; }
+.steps p{ color:var(--ink-soft); max-width:52ch; font-size:.98rem; }
+.note-line{
+  margin-top:2rem;
+  font-size:.9rem; color:var(--ink-soft);
+  display:flex; gap:.7rem; align-items:flex-start;
+}
+.note-line::before{ content:"※"; color:var(--clay); }
+
+/* ============================================================
+   VERTRAUEN
+   ============================================================ */
+.trust-band{
+  background:var(--paper-deep);
+  border-block:1px solid var(--line);
+}
+.trust-grid{
+  display:grid; gap:1px;
+  background:var(--line);
+  border-inline:1px solid var(--line);
+  grid-template-columns:1fr;
+}
+@media (min-width:760px){ .trust-grid{ grid-template-columns:repeat(3,1fr); } }
+.trust-cell{
+  background:var(--paper-deep);
+  padding:clamp(1.8rem,4vw,3rem);
+}
+.trust-cell h3{ font-size:1.2rem; margin-bottom:.7rem; display:flex; gap:.6rem; align-items:center; }
+.trust-cell h3 svg{ width:22px; height:22px; flex:none; stroke:var(--clay); }
+.trust-cell p{ font-size:.95rem; color:var(--ink-soft); }
+.trust-cell ul{ margin-top:.6rem; padding-left:1.1rem; font-size:.95rem; color:var(--ink-soft); }
+.trust-cell li + li{ margin-top:.3rem; }
+
+/* ============================================================
+   KONTAKT
+   ============================================================ */
+.contact{ padding-block:clamp(5rem,14vh,10rem); text-align:left; }
+.contact .display-xl{ max-width:12em; }
+.contact .mail-link{
+  display:inline-block;
+  margin-top:2.5rem;
+  font-family:var(--font-display);
+  font-size:clamp(1.3rem, 1rem + 2.4vw, 2.6rem);
+  font-style:italic;
+  text-decoration:none;
+  border-bottom:2px solid var(--clay);
+  padding-bottom:.15em;
+  transition:color .3s var(--ease);
+  overflow-wrap:anywhere;
+}
+.contact .mail-link:hover,.contact .mail-link:focus-visible{ color:var(--clay); }
+.contact-meta{
+  margin-top:3.5rem;
+  display:grid; gap:2rem;
+  grid-template-columns:1fr;
+  font-size:.95rem; color:var(--ink-soft);
+}
+@media (min-width:760px){ .contact-meta{ grid-template-columns:repeat(3,1fr); } }
+.contact-meta strong{
+  display:block; color:var(--ink);
+  font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.contact .blob{ width:38vw; height:38vw; right:-14%; top:0; }
+
+/* ---------- Footer ---------- */
+.site-foot{
+  border-top:1px solid var(--line);
+  padding:2rem clamp(1.25rem,4vw,4rem);
+  display:flex; flex-wrap:wrap; gap:1rem 2.5rem;
+  justify-content:space-between; align-items:center;
+  font-size:.85rem; color:var(--ink-soft);
+}
+.site-foot nav{ display:flex; gap:1.6rem; }
+.site-foot a{ text-decoration:none; }
+.site-foot a:hover{ text-decoration:underline; }
+
+/* ---------- Scroll-Reveal ---------- */
+.reveal{
+  opacity:0; transform:translateY(28px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-head" id="top">
+  <a class="wordmark" href="#top">Isabella <span>Kübler</span></a>
+  <nav class="head-nav" aria-label="Hauptnavigation">
+    <a href="#ueber-mich" class="hide-mobile">Über mich</a>
+    <a href="#ansatz" class="hide-mobile">Ansatz</a>
+    <a href="#angebot" class="hide-mobile">Angebot</a>
+    <a href="#kontakt" class="btn ghost">Termin anfragen</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="Einführung">
+    <div class="blob clay" data-speed="0.06" aria-hidden="true"></div>
+    <div class="blob moss" data-speed="-0.04" aria-hidden="true"></div>
+
+    <div class="badge-rotor" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#circ">Systemische Therapie · Berlin · seit [Jahr] ·</textPath></text>
+        <circle class="dot" cx="60" cy="60" r="4"/>
+      </svg>
+    </div>
+
+    <div class="shell hero-grid">
+      <p class="kicker">Systemische Therapie &amp; Beratung — Berlin</p>
+      <h1 class="display-xl">
+        <span class="line"><span>Ein Raum, in dem</span></span>
+        <span class="line indent"><span>Ihre <em class="accent">Geschichte</em></span></span>
+        <span class="line"><span>weitergehen darf.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lede">Manchmal genügt ein neuer Blickwinkel, damit sich etwas bewegt. Ich begleite Einzelne, Paare und Familien dabei, ihn zu finden – zugewandt, undogmatisch und auf Augenhöhe.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#kontakt">Erstgespräch anfragen <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#ansatz">Was ist systemisch?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Zuhören</span><span>Verstehen</span><span>Perspektiven wechseln</span><span>Ressourcen entdecken</span><span>Beziehungen stärken</span>
+      <span>Zuhören</span><span>Verstehen</span><span>Perspektiven wechseln</span><span>Ressourcen entdecken</span><span>Beziehungen stärken</span>
+    </div>
+  </div>
+
+  <!-- ================= ÜBER MICH ================= -->
+  <section class="chapter" id="ueber-mich">
+    <div class="shell chapter-grid">
+      <div class="chapter-side reveal">
+        <p class="eyebrow">Über mich</p>
+        <p class="chapter-num" aria-hidden="true">01</p>
+      </div>
+      <div>
+        <div class="about-grid">
+          <figure class="portrait-frame reveal">
+            <div class="arch">
+              <span>[Platzhalter: Porträtfoto Isabella Kübler — warmes, natürliches Licht, kein Studio-Look]</span>
+            </div>
+          </figure>
+          <div class="about-text">
+            <h2 class="display-l reveal">Ich bin Isabella — <em class="accent">und ich höre zu.</em></h2>
+            <blockquote class="pull-quote reveal">„Jeder Mensch trägt die Ressourcen für Veränderung bereits in sich. Manchmal braucht es nur einen Raum, in dem sie sichtbar werden."</blockquote>
+            <div class="reveal">
+              <p>[Platzhalter: Erster Absatz zur therapeutischen Haltung. Meine Arbeit ist geprägt von echtem Interesse an Menschen und ihren Geschichten – nicht an Diagnosen und Schubladen. Ich glaube daran, dass Veränderung dort beginnt, wo jemand wirklich gehört wird.]</p>
+              <p>[Platzhalter: Zweiter Absatz zum Werdegang. Nach meinem Studium der (Fachrichtung) an der (Universität) absolvierte ich meine systemische Weiterbildung am (Institut, z. B. DGSF-/SG-zertifiziert). Seitdem begleite ich Menschen in meiner Berliner Praxis durch unterschiedlichste Lebensphasen.]</p>
+            </div>
+            <div class="fact-row reveal" aria-label="Kurzprofil">
+              <span class="chip">Systemische Therapeutin (SG/DGSF) *</span>
+              <span class="chip">Praxis in Berlin-[Bezirk] *</span>
+              <span class="chip">Deutsch &amp; Englisch *</span>
+              <span class="chip">Termine auch online *</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANSATZ ================= -->
+  <section class="chapter ansatz" id="ansatz">
+    <div class="shell chapter-grid">
+      <div class="chapter-side reveal">
+        <p class="eyebrow">Der Ansatz</p>
+        <p class="chapter-num" aria-hidden="true">02</p>
+      </div>
+      <div>
+        <h2 class="display-l reveal">Systemisch heißt: <em class="accent">Sie sind kein Problem.</em> Sie stehen in Beziehungen.</h2>
+        <p class="lede reveal" style="margin-top:1.5rem">Systemische Therapie schaut nicht nur auf das, was „nicht stimmt" – sondern auf die Zusammenhänge, in denen es entstanden ist: Familie, Partnerschaft, Arbeit, Lebensgeschichte. Das klingt abstrakt, ist aber sehr konkret:</p>
+        <ul class="principles">
+          <li class="reveal">
+            <span class="p-num" aria-hidden="true">a.</span>
+            <h3>Kontext statt Etikett</h3>
+            <p>Verhalten, das belastet, hat fast immer einen Sinn im jeweiligen Umfeld gehabt. Wir verstehen ihn – und prüfen, ob er heute noch gebraucht wird.</p>
+          </li>
+          <li class="reveal">
+            <span class="p-num" aria-hidden="true">b.</span>
+            <h3>Ressourcen statt Defizite</h3>
+            <p>Im Mittelpunkt steht, was Sie können und was schon einmal funktioniert hat – nicht, was Ihnen angeblich fehlt.</p>
+          </li>
+          <li class="reveal">
+            <span class="p-num" aria-hidden="true">c.</span>
+            <h3>Sie bleiben Expertin oder Experte</h3>
+            <p>Ich bringe Methoden und Fragen mit, keine fertigen Antworten. Welche Lösung zu Ihrem Leben passt, entscheiden Sie.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANGEBOT ================= -->
+  <section class="chapter" id="angebot">
+    <div class="shell chapter-grid">
+      <div class="chapter-side reveal">
+        <p class="eyebrow">Angebot</p>
+        <p class="chapter-num" aria-hidden="true">03</p>
+      </div>
+      <div>
+        <h2 class="display-l reveal">Wie ich Sie <em class="accent">begleiten</em> kann</h2>
+        <div class="offers reveal">
+          <details open>
+            <summary>
+              <span class="o-index">(01)</span>
+              <span class="o-title">Einzeltherapie</span>
+              <span class="o-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="o-body">
+              <p>[Platzhalter: In der systemischen Einzeltherapie schauen wir gemeinsam auf Ihre Geschichte, Ihre Beziehungen und Ihre Ressourcen – bei Erschöpfung, Krisen, Ängsten oder dem Gefühl, festzustecken.]</p>
+              <p class="o-meta"><span>50 Min.</span><span>Präsenz oder Video</span><span>[Platzhalter: Honorar]</span></p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="o-index">(02)</span>
+              <span class="o-title">Paartherapie</span>
+              <span class="o-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="o-body">
+              <p>[Platzhalter: Paare unterstütze ich dabei, ihre Kommunikation zu verstehen, wiederkehrende Konfliktmuster zu erkennen und gemeinsam neue Wege zu gestalten – mit Respekt für beide Seiten.]</p>
+              <p class="o-meta"><span>80 Min.</span><span>Präsenz empfohlen</span><span>[Platzhalter: Honorar]</span></p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="o-index">(03)</span>
+              <span class="o-title">Familientherapie</span>
+              <span class="o-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="o-body">
+              <p>[Platzhalter: Familien sind komplexe Systeme mit eigenen Dynamiken und Stärken. Gemeinsam arbeiten wir daran, Verbindungen zu stärken und festgefahrene Muster zu lösen – auch mit Kindern und Jugendlichen.]</p>
+              <p class="o-meta"><span>80–90 Min.</span><span>flexible Konstellationen</span><span>[Platzhalter: Honorar]</span></p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="o-index">(04)</span>
+              <span class="o-title">Kurzberatung</span>
+              <span class="o-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="o-body">
+              <p>[Platzhalter: Für konkrete Fragen biete ich lösungsorientierte Kurzberatung an – bei beruflichen Übergängen, Entscheidungen oder akuten Belastungssituationen. Oft reichen wenige Termine.]</p>
+              <p class="o-meta"><span>1–5 Termine</span><span>auch online</span><span>[Platzhalter: Honorar]</span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABLAUF ================= -->
+  <section class="chapter" id="ablauf" style="padding-top:0">
+    <div class="shell chapter-grid">
+      <div class="chapter-side reveal">
+        <p class="eyebrow">Der erste Schritt</p>
+        <p class="chapter-num" aria-hidden="true">04</p>
+      </div>
+      <div>
+        <h2 class="display-l reveal">So einfach <em class="accent">beginnt</em> es</h2>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Sie schreiben mir</h3>
+            <p>Eine kurze Nachricht genügt – per E-Mail oder Kontaktformular. Sie müssen nichts „richtig" formulieren.</p>
+          </li>
+          <li class="reveal">
+            <h3>Kostenloses Kennenlerngespräch</h3>
+            <p>Innerhalb von zwei Werktagen melde ich mich für ein unverbindliches Telefonat (ca. 15 Minuten). Wir klären Ihr Anliegen und ob wir zueinander passen.</p>
+          </li>
+          <li class="reveal">
+            <h3>Erstgespräch in der Praxis</h3>
+            <p>Wir nehmen uns Zeit für Ihre Situation und Ihre Ziele. Danach entscheiden Sie in Ruhe, ob Sie weitermachen möchten.</p>
+          </li>
+          <li class="reveal">
+            <h3>Gemeinsamer Weg</h3>
+            <p>Frequenz und Dauer richten sich nach Ihrem Anliegen – manches braucht fünf Termine, manches ein Jahr. Beides ist in Ordnung.</p>
+          </li>
+        </ol>
+        <p class="note-line reveal">Sie binden sich zu keinem Zeitpunkt vertraglich an eine Mindestanzahl von Sitzungen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VERTRAUEN ================= -->
+  <section class="trust-band" aria-label="Qualifikation und Rahmenbedingungen">
+    <div class="trust-grid">
+      <div class="trust-cell reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Qualifikation</h3>
+        <ul>
+          <li>[Platzhalter: Studienabschluss, z. B. M.A. Soziale Arbeit / Psychologie]</li>
+          <li>[Platzhalter: Systemische Weiterbildung, Institut, SG-/DGSF-Zertifizierung]</li>
+          <li>[Platzhalter: regelmäßige Supervision &amp; Fortbildung]</li>
+        </ul>
+      </div>
+      <div class="trust-cell reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Schweigepflicht</h3>
+        <p>Alles, was wir besprechen, bleibt zwischen uns – gesetzlich geschützt und für mich selbstverständlich. Auch die Anfrage selbst behandle ich vertraulich.</p>
+      </div>
+      <div class="trust-cell reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Kosten &amp; Abrechnung</h3>
+        <p>[Platzhalter: Hinweis zur Abrechnung — z. B. Selbstzahler:innen, private Krankenversicherung, ggf. Kassenzulassung / Kostenerstattungsverfahren. Transparente Honorare, keine versteckten Kosten.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAKT ================= -->
+  <section class="contact" id="kontakt">
+    <div class="blob sand" data-speed="0.05" aria-hidden="true"></div>
+    <div class="shell">
+      <p class="eyebrow reveal">Kontakt</p>
+      <h2 class="display-xl reveal" style="margin-top:1.2rem">Der erste Satz ist <em class="accent">der schwerste.</em> Schreiben Sie ihn trotzdem.</h2>
+      <a class="mail-link reveal" href="mailto:kontakt@praxis-beispiel.de">kontakt@praxis-beispiel.de&nbsp;→</a>
+      <div class="contact-meta reveal">
+        <div>
+          <strong>Praxis</strong>
+          [Platzhalter: Musterstraße 12]<br>
+          10115 Berlin<br>
+          [Platzhalter: barrierefreier Zugang ja/nein]
+        </div>
+        <div>
+          <strong>Telefon</strong>
+          [Platzhalter: +49 30 000 000 00]<br>
+          Rückruf innerhalb von zwei Werktagen
+        </div>
+        <div>
+          <strong>Termine</strong>
+          Mo–Fr nach Vereinbarung<br>
+          Abendtermine &amp; Video möglich
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year">2026</span> Isabella Kübler · Systemische Therapie · Berlin</p>
+  <nav aria-label="Rechtliches">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Jahr */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Header-Zustand */
+  const head = document.querySelector(".site-head");
+  const onScroll = () => head.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
+
+  /* Scroll-Reveal */
+  const revealEls = document.querySelectorAll(".reveal");
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(el => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12, rootMargin:"0px 0px -8% 0px" });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* Sanfte Parallaxe für Hintergrundformen */
+  if (!prefersReduced) {
+    const shapes = document.querySelectorAll("[data-speed]");
+    let ticking = false;
+    const parallax = () => {
+      shapes.forEach(s => {
+        const speed = parseFloat(s.dataset.speed) || 0;
+        s.style.transform = "translateY(" + (window.scrollY * speed) + "px)";
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(parallax); ticking = true; }
+    }, { passive:true });
+  }
+
+  /* Accordion: immer nur ein Angebot offen */
+  const allDetails = document.querySelectorAll(".offers details");
+  allDetails.forEach(d => {
+    d.addEventListener("toggle", () => {
+      if (d.open) allDetails.forEach(o => { if (o !== d) o.open = false; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
